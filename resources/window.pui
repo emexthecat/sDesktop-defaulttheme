@@ -1,0 +1,134 @@
+Import "config.pui"
+Import "winicons.pui"
+
+SetContext(Window)
+{
+    //commented that out cuz idk if we really need to customize default window settings
+    //defaults
+    //SetArg(Window.height, "384")
+    //SetArg(Window.width, "1280")
+
+    //SetArg(Window.title, "swindow")
+    SetArg(Window.drag.titleth, 20px) //titleth = dragable title from top, height is 20px
+
+    // total distance from the outer window edge to the client area
+    SetArg(Window.content.area, Array(
+        WindowContentTop, // top (title bar + border)
+        WindowBorder, // right
+        WindowBorder, // bottom
+        WindowBorder  // left
+    ))
+
+    Container(
+        ID("window.decorations"),
+        Style(
+            layout(row),
+            width(fill),
+            height(WindowTitleHeight), // font is 12px, so it leaves us 6px space for 3px up and 3px down
+            bg(WindowTitleColor),
+            padding(3px, 1px, 3px, 5px)
+        )
+    ) {
+        // the Context is Window (SetContext) which stores informations
+        // about the Window like the title or height, width or z-order,
+        // we need the title for window decoration tho so we use Bind()
+        Container(
+            ID("window.decorations.title")
+            Style(
+                width(fill),
+                height(fill)
+            )
+        ){
+            Label(
+                GetArg(Window.title),
+                Style(
+                    bg(argb(255, 100, 100, 100)),
+                    fg(argb(255, 240, 240, 240))
+                )
+            )
+        }
+
+        Container(
+            ID("window.decorations.buttons")
+            Style(
+                //buttons are 10px, we need 3 buttons so 30px,
+                // space on both sides 2px, so we have 12px + 30px = 42px
+                width(42px),
+                bg(argb(255, 180, 180, 180))
+            )
+        ){
+            Container(
+                Style(
+                    width(fill),
+                    height(fill),
+                    layout(row)
+                )
+            ){
+                Button(
+                    width(fill),
+                    height(fill),
+                    //padding(1px, 2px, 1px, 2px)
+                ){
+                    //close window
+                    Label(
+                        "C",
+                        Style(
+                            bg(argb(255, 100, 100, 100)),
+                            fg(argb(255, 240, 240, 240))
+                        )
+                    )
+                }
+
+                Button(
+                    width(fill),
+                    height(fill),
+                    //padding(1px, 2px, 1px, 2px),
+                ){
+                    //minimize window
+                    Label(
+                        "M",
+                        Style(
+                            bg(argb(255, 100, 100, 100)),
+                            fg(argb(255, 240, 240, 240))
+                        )
+                    )
+                }
+
+                Button(
+                    width(fill),
+                    height(fill),
+                    //padding(1px, 2px, 1px, 2px),
+                ){
+                    //fill / maximize window
+                    // (i cant just name both buttons "M"
+                    Label(
+                        "F",
+                        Style(
+                            bg(argb(255, 100, 100, 100)),
+                            fg(argb(255, 240, 240, 240))
+                        )
+                    )
+                }
+            }
+            // idk how to solve bitmap drawing
+        }
+    }
+
+    Container(
+        Style(
+            width(fill),
+            height(fill),
+            //top right bottom left
+            padding(WindowBorder, WindowBorder, WindowBorder, WindowBorder),
+            bg(WindowTitleColor)
+        )
+    ){
+        Container(
+            Style(
+                width(fill),
+                height(fill),
+                bg(WindowContentColor)
+            )
+        )
+    }
+}
